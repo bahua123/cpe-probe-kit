@@ -1,0 +1,13 @@
+[Unit]
+Description=Komari Agent - 5G CPE Monitor Probe
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/opt/komari/agent -e https://<SERVER_DOMAIN> -t <AGENT_TOKEN>
+Restart=always
+RestartSec=10
+User=root
+
+[Install]
+WantedBy=multi-user.target
